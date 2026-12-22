@@ -12,9 +12,9 @@ if(!$conn){
 }
 else{	
 	// INSERTING INTO requests table	
-	$sql = "INSERT INTO requests(`pat_mobile`,`pat_pick`, `pat_drop`, `dt`) 
-			VALUES ('$pat_mobile','$pat_pick', '$pat_drop', current_timestamp())";
-	$result = mysqli_query($conn,$sql);
+	$stmt = $conn->prepare("INSERT INTO requests(`pat_mobile`, `pat_pick`, `pat_drop`, `dt`) VALUES (?, ?, ?, current_timestamp())");
+	$stmt->bind_param("sss", $pat_mobile, $pat_pick, $pat_drop);
+	$result = $stmt->execute();
 	//add a new data 
 	if($result){
 		//echo "Recorded into requests table";

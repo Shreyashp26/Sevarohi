@@ -77,9 +77,7 @@ CREATE TABLE `driver_booking_history` (
 -- Dumping data for table `driver_booking_history`
 --
 
-INSERT INTO `driver_booking_history` (`dmobile`, `pat_mobile`, `dpickup`, `ddropoff`, `dt`) VALUES
-('546789032', '', '', '', '2023-10-19 22:31:09.000000'),
-('', 'shreyashp2', 'Shop no 2, Ground Floor, Samartha Siddhi, Back Road, near Joggers Park, Swami Samarth Nagar, Lokhandwala Complex, Andheri West, Mumbai, Maharashtra 400053', 'Rao Saheb, Rao Saheb Achutrao Patwardhan Marg, Four Bungalows, Andheri West, Mumbai, Maharashtra 400053', '2023-10-19 22:33:06.000000');
+-- (sample rows removed: they contained real personal data)
 
 -- --------------------------------------------------------
 
@@ -99,8 +97,7 @@ CREATE TABLE `driver_details` (
 -- Dumping data for table `driver_details`
 --
 
-INSERT INTO `driver_details` (`driver_id`, `dname`, `dmobile`, `dpassword`, `dt`) VALUES
-(0, 'Shreyash Patil', '546789032', 'sZS6wG3VRR@MB', '2023-10-19 22:25:10.000000');
+-- (sample rows removed: they contained real personal data)
 
 -- --------------------------------------------------------
 
@@ -184,8 +181,7 @@ CREATE TABLE `user_booking` (
 -- Dumping data for table `user_booking`
 --
 
-INSERT INTO `user_booking` (`uid`, `umobile`, `pickup`, `dropoff`, `status`, `dt`) VALUES
-(1, 0, 'Shop no 2, Ground Floor, Samartha Siddhi, Back Road, near Joggers Park, Swami Samarth Nagar, Lokhandwala Complex, Andheri West, Mumbai, Maharashtra 400053', 'Rao Saheb, Rao Saheb Achutrao Patwardhan Marg, Four Bungalows, Andheri West, Mumbai, Maharashtra 400053', 'cancelled', '2023-10-19 22:18:35.000000');
+-- (sample rows removed: they contained real personal data)
 
 -- --------------------------------------------------------
 
@@ -221,8 +217,7 @@ CREATE TABLE `user_details` (
 -- Dumping data for table `user_details`
 --
 
-INSERT INTO `user_details` (`uid`, `uname`, `umobile`, `uaddress`, `upassword`, `time`) VALUES
-(0, 'Shreyash Patil', 0, 'B wing , 504 ,Himalaya Complex, Opp Old golden nest gate\r\nBeside Lemon salon Bhayandar (East)', 'sZS6wG3VRR@MB', '2023-10-19 20:48:24.000000');
+-- (sample rows removed: they contained real personal data)
 
 --
 -- Indexes for dumped tables

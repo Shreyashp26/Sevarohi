@@ -82,17 +82,19 @@ include('dbConnection.php');
     <tbody id="myTable">
 		<?php
 			$c=1;
-			$sql = "SELECT * FROM user_booking WHERE umobile='$umobile'";
-			$query=$conn->query($sql);
+			$stmt = $conn->prepare("SELECT * FROM user_booking WHERE umobile = ?");
+			$stmt->bind_param("s", $umobile);
+			$stmt->execute();
+			$query = $stmt->get_result();
 			while($row=$query->fetch_assoc())
 			{ 
 		?>
       <tr>
         <td><?php echo $c++ ?></td>
-		<td><?php echo $row['pickup']; ?></td>
-		<td><?php echo $row['dropoff']; ?></td>
-		<td><?php echo $row['status']; ?></td>
-		<td><?php echo $row['dt']; ?></td>
+		<td><?php echo htmlspecialchars((string)$row['pickup']); ?></td>
+		<td><?php echo htmlspecialchars((string)$row['dropoff']); ?></td>
+		<td><?php echo htmlspecialchars((string)$row['status']); ?></td>
+		<td><?php echo htmlspecialchars((string)$row['dt']); ?></td>
       </tr>
 		<?php } ?>
     </tbody>

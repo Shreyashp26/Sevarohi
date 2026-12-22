@@ -48,7 +48,7 @@ a{	color:red;	}
     <li style="float: right; margin-right: 10px;">
         <!-- Increase font size -->
         <label name="mobile" style="color:white; font-size: larger;">
-		&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Your mobile number: <?php echo $_SESSION['dmobile']; ?>
+		&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Your mobile number: <?php echo htmlspecialchars((string)$_SESSION['dmobile']); ?>
 </label>
 
     </li>
@@ -87,10 +87,10 @@ a{	color:red;	}
 			<tr>
 			<form>
 				<td><?php echo $c++ ?></td>
-				<td><?php $_SESSION['mobile']=$row['pat_mobile']; echo $_SESSION['mobile'];?></td>
-				<td><?php $_SESSION['pick']=$row['pat_pick'] ; echo $_SESSION['pick'];?></td>
-				<td><?php $_SESSION['drop']=$row['pat_drop']; echo $_SESSION['drop'];?></td>
-				<td><?php echo $row['dt']; ?></td>
+				<td><?php $_SESSION['mobile']=$row['pat_mobile']; echo htmlspecialchars((string)$_SESSION['mobile']);?></td>
+				<td><?php $_SESSION['pick']=$row['pat_pick'] ; echo htmlspecialchars((string)$_SESSION['pick']);?></td>
+				<td><?php $_SESSION['drop']=$row['pat_drop']; echo htmlspecialchars((string)$_SESSION['drop']);?></td>
+				<td><?php echo htmlspecialchars((string)$row['dt']); ?></td>
 				<!--<td><button type="button" onClick="myFunct()" name="accept" class="btn btn-success">Accept</button></td> -->
 			</form>
 			</tr>

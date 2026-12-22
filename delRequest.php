@@ -9,8 +9,9 @@ if(!$conn){
     die("Connection error"); 
 }
 else{	
-	$sql = "DELETE FROM `requests` WHERE pat_mobile='$pat_mobile'";
-	$result = mysqli_query($conn,$sql);
+	$stmt = $conn->prepare("DELETE FROM `requests` WHERE pat_mobile = ?");
+	$stmt->bind_param("s", $pat_mobile);
+	$result = $stmt->execute();
 	//add a new data 
 	if($result){
 		//echo "Deleted from requests table --- BOOKING CANCELLED";

@@ -9,8 +9,9 @@ if(!$conn){
     die("Connection error"); 
 }
 else{	
-	$sql = "UPDATE `user_booking` SET `status`='cancelled' WHERE umobile='$pat_mobile' ";
-	$result = mysqli_query($conn,$sql);
+	$stmt = $conn->prepare("UPDATE `user_booking` SET `status`='cancelled' WHERE umobile = ?");
+	$stmt->bind_param("s", $pat_mobile);
+	$result = $stmt->execute();
 	//add a new data 
 	if($result){
 		//echo "Deleted from requests table";

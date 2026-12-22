@@ -101,7 +101,7 @@ $_SESSION['mobile'];
 		  <div class="w3-right">
           <!-- <i> <label name="mobile" style="color:white">User Name: -->
 			<?php // echo $_SESSION['name']; ?> <!--</label> <br>-->
-		<label name="mobile" style="color:white"> Your mobile number:- <?php echo $_SESSION['mobile']; ?></label>
+		<label name="mobile" style="color:white"> Your mobile number:- <?php echo htmlspecialchars((string)$_SESSION['mobile']); ?></label>
 			</i>
 		</div>
 			<br><br><br>

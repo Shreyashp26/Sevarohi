@@ -30,9 +30,9 @@ else{
 	
 	// INSERTING INTO user_booking table
 	$mobile = $_SESSION['mobile'];	
-	$sql = "INSERT INTO `user_booking` (`umobile`, `pickup`, `dropoff`, `status`, `dt`)
-			VALUES ('$mobile', '$pickup', '$dropoff', 'booked', current_timestamp())";
-	$result = mysqli_query($conn,$sql);
+	$stmt = $conn->prepare("INSERT INTO `user_booking` (`umobile`, `pickup`, `dropoff`, `status`, `dt`) VALUES (?, ?, ?, 'booked', current_timestamp())");
+	$stmt->bind_param("sss", $mobile, $pickup, $dropoff);
+	$result = $stmt->execute();
 	//add a new data 
 	if($result){
 		//echo "Recorded into user_booking table";

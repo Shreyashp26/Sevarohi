@@ -77,7 +77,7 @@ include('dbConnection.php');
       <div class="col" style="padding:2%; background-color:#ab0306">
 		
 		<p style="text-align:right; color:white">
-			Your Mobile No.: <i><?php echo $_SESSION['mobile'];?></i>
+			Your Mobile No.: <i><?php echo htmlspecialchars((string)$_SESSION['mobile']);?></i>
 		</p> <!-- SESSION for user's mobile no. is been created -->
 			
 			<div style="color:white">

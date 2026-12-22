@@ -77,10 +77,10 @@ include('dbConnection.php');
 		?>
       <tr>
         <td><?php echo $c++ ?></td>
-		<td><?php echo $row['pat_mobile']; ?></td>
-		<td><?php echo $row['dpickup']; ?></td>
-		<td><?php echo $row['ddropoff']; ?></td>
-		<td><?php echo $row['dt']; ?></td>
+		<td><?php echo htmlspecialchars((string)$row['pat_mobile']); ?></td>
+		<td><?php echo htmlspecialchars((string)$row['dpickup']); ?></td>
+		<td><?php echo htmlspecialchars((string)$row['ddropoff']); ?></td>
+		<td><?php echo htmlspecialchars((string)$row['dt']); ?></td>
       </tr>
 		<?php } ?>
     </tbody>
